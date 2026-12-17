@@ -10,14 +10,14 @@ Speak, release, and your words appear at the cursor. Free, open-source dictation
 
 ## Get started
 
-1. Download the ZIP from the [latest release](https://github.com/markschroedr/mac-dictation-agent/releases/latest) and unzip it.
-2. Control-click **Install Mac Dictation Agent.command**, then choose **Open**.
+1. Download the installer ZIP from the [latest release](https://github.com/markschroedr/mac-dictation-agent/releases/latest) and unzip it.
+2. Open **Install Mac Dictation Agent.app** and choose **Install**.
 3. Allow Microphone and Accessibility access.
 4. Click a text field. Hold **Control+Shift**, speak, then release.
 
 Requires an Apple Silicon Mac running macOS 14 or later. No Homebrew, Python, or Xcode needed for dictation.
 
-The app isn't notarized, so macOS may warn you when opening it. The first use downloads a roughly 460 MB model and can take several minutes to prepare. After that, dictation runs offline.
+The first use downloads a roughly 460 MB model and can take several minutes to prepare. After that, dictation runs offline.
 
 ## Short notes or long thoughts
 

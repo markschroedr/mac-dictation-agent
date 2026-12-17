@@ -88,7 +88,9 @@ xattr -cr "$STAGED_APP" 2>/dev/null || true
 SIGNING_ROOT="$HOME/.config/mac-dictation-agent-release"
 SIGNING_ARGS=(--sign -)
 ANCHOR=""
-if [[ -f "$SIGNING_ROOT/identity" && -f "$SIGNING_ROOT/signing.keychain-db" ]]; then
+if [[ -n "${DEVELOPER_ID_APPLICATION:-}" ]]; then
+  SIGNING_ARGS=(--sign "$DEVELOPER_ID_APPLICATION" --options runtime --timestamp)
+elif [[ -f "$SIGNING_ROOT/identity" && -f "$SIGNING_ROOT/signing.keychain-db" ]]; then
   IDENTITY="$(tr -d '[:space:]' < "$SIGNING_ROOT/identity")"
   security unlock-keychain -p "$(<"$SIGNING_ROOT/keychain-password")" "$SIGNING_ROOT/signing.keychain-db"
   # codesign needs the identity keychain in the search list even with --keychain.
@@ -104,6 +106,10 @@ if [[ -f "$SIGNING_ROOT/identity" && -f "$SIGNING_ROOT/signing.keychain-db" ]]; 
 fi
 for entry in "$BUNDLE_ID.fluid-asr:$APP_HELPER" "$BUNDLE_ID.system-audio:$SYSTEM_AUDIO_HELPER" "$BUNDLE_ID:$STAGED_APP"; do
   identifier="${entry%%:*}"; target="${entry#*:}"
+  if [[ -n "${DEVELOPER_ID_APPLICATION:-}" ]]; then
+    codesign --force "${SIGNING_ARGS[@]}" --identifier "$identifier" "$target"
+    continue
+  fi
   codesign --force "${SIGNING_ARGS[@]}" --identifier "$identifier" \
     --requirements "=designated => identifier \"$identifier\"$ANCHOR" "$target" >/dev/null
 done
