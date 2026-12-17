@@ -165,7 +165,7 @@ The app checks GitHub for updates once a day. Choose **Check for Updates…** to
 
 The updater verifies the archive's Ed25519 signature before extracting or running its installer. A failed download, signature check, or preparation leaves the current app running. Activation preserves the previous runtime for rollback. Downloads use URLSession, not a browser, and do not add the quarantine attribute.
 
-Official builds use one self-made code-signing certificate. The first update from an ad-hoc build asks for permissions again; later builds keep the same code identity. The app remains unnotarized.
+Starting with 0.4.3, the official Mac release uses Apple Developer ID signing. When upgrading from an earlier build, macOS may ask for microphone and accessibility permissions again.
 
 ### Release maintainers
 

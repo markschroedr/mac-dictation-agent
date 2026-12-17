@@ -38,7 +38,7 @@ On an M4 MacBook Air, a paced 5-minute recording finished about **0.6 seconds af
 | Price | Free, MIT | Free tier; paid Pro | Free tier; paid Pro |
 | Dictation | Local | Cloud | Local and cloud |
 | What you get | A shortcut, local transcription, source you can inspect | Cross-platform apps and AI rewriting | Model choices, modes, and formatting |
-| Tradeoff | Manual install, not notarized | Account and internet required | Some models and features require Pro |
+| Tradeoff | Apple Silicon only | Account and internet required | Some models and features require Pro |
 
 ## Your words stay on your Mac
 
