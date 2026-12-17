@@ -21,7 +21,7 @@ plutil -insert CFBundleVersion -string "$version" "$plist"
 plutil -insert CFBundleShortVersionString -string "$version" "$plist"
 plutil -insert LSMinimumSystemVersion -string 14.0 "$plist"
 if [[ -n "${DEVELOPER_ID_APPLICATION:-}" ]]; then
-  codesign --verify --deep --strict -R 'anchor apple generic and certificate leaf[subject.OU] = "72UM459942"' "$installer/Contents/Helpers/MacDictationAgent.app"
+  codesign --verify --deep --strict -R '=anchor apple generic and certificate leaf[subject.OU] = "72UM459942"' "$installer/Contents/Helpers/MacDictationAgent.app"
   codesign --sign "$DEVELOPER_ID_APPLICATION" --options runtime --timestamp "$installer"
 else
   codesign --sign - "$installer"
